@@ -37,7 +37,23 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    tong_mon = xem_gio_hang()
+    if tong_mon == 0:
+        print("Giỏ hàng trống, không thể thanh toán.")
+        return False
+    tong_can_tra = tong_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_can_tra:
+        print(f"Không đủ tiền. Cần thanh toán: {tong_can_tra} (gồm phí đóng gói {PHI_DONG_GOI}).")
+        return False
+    for ma_mon, so_luong in gio_hang.items():
+        for item in mon:
+            if item["ma"] == ma_mon:
+                item["con_lai"] -= so_luong
+                break
+    tien_thua = tien_khach_dua - tong_can_tra
+    gio_hang.clear()
+    print(f"Thanh toán thành công! Tổng: {tong_can_tra} | Tiền thừa: {tien_thua}")
+    return True
 
 
 if __name__ == "__main__":
